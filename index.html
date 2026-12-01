@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Pronunciation Lab — English talaffuz mashqi</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#26364f;--muted:#9aabc3;--text:#f3f6fb;--accent:#7c9cff;--good:#42d6a4;--bad:#ff8e8e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#1c2d50 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{width:min(960px,calc(100% - 32px));margin:0 auto;padding:42px 0 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:36px}.brand{font-weight:800;letter-spacing:.3px;font-size:20px}.tag{color:var(--muted);font-size:13px}
+.hero{margin-bottom:28px}.eyebrow{color:#a9bcff;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:700}.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:10px 0}.hero p{color:var(--muted);max-width:650px;margin:0}
+.card{background:linear-gradient(145deg,rgba(21,33,54,.98),rgba(15,25,42,.98));border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 18px 50px #0003}
+label{display:block;font-weight:650;margin-bottom:10px}.hint{font-size:13px;color:var(--muted);margin-top:7px}
+textarea{width:100%;min-height:120px;resize:vertical;background:#0b1424;border:1px solid #344762;border-radius:13px;padding:16px;color:var(--text);font:inherit;outline:none}textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #7c9cff22}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button{border:0;border-radius:12px;padding:12px 17px;font:inherit;font-weight:700;cursor:pointer;background:var(--accent);color:#101827}
+button.secondary{background:#243650;color:var(--text);border:1px solid #3a4e6b}button.record{background:#9c6cff;color:white}button:disabled{opacity:.5;cursor:not-allowed}
+.result{margin-top:22px;padding:18px;border-radius:14px;background:#0b1424;border:1px solid var(--line);min-height:70px}
+.result strong{display:block;margin-bottom:5px}.muted{color:var(--muted)}.status{font-size:14px;color:var(--muted);margin-top:14px}
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.tip{border:1px solid var(--line);border-radius:14px;padding:15px;background:#111c2e}.tip b{display:block;margin-bottom:5px}.tip span{font-size:13px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+@media(max-width:650px){.wrap{padding-top:24px}.card{padding:17px}.tips{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header><div class="brand">🎙️ Pronunciation Lab</div><div class="tag">English speaking practice</div></header>
+<section class="hero"><div class="eyebrow">Talaffuzni mashq qiling</div><h1>Inglizcha so‘zlarni<br>aniqroq ayting.</h1><p>Matnni kiriting, to‘g‘ri talaffuzni tinglang va mikrofon orqali o‘zingizni sinab ko‘ring. Mashq brauzeringizda ishlaydi.</p></section>
+<section class="card">
+<label for="phrase">Mashq qilmoqchi bo‘lgan inglizcha matn</label>
+<textarea id="phrase" placeholder="Masalan: Hello, how are you today?">Hello, how are you today?</textarea>
+<div class="hint">Maslahat: avval bitta qisqa jumla bilan mashq qiling.</div>
+<div class="actions">
+<button id="listen">🔊 To‘g‘ri talaffuzni eshitish</button>
+<button id="record" class="record">🎤 Talaffuzimni tekshirish</button>
+<button id="stop" class="secondary" disabled>To‘xtatish</button>
+</div>
+<div class="result" aria-live="polite"><strong id="resultTitle">Natija shu yerda chiqadi</strong><div id="resultText" class="muted">Mikrofon tugmasini bosing va jumlani inglizcha ayting.</div></div>
+<div class="status" id="status">Holat: tayyor</div>
+</section>
+<section class="tips">
+<div class="tip"><b>1. Tinglang</b><span>Avval namunaviy talaffuzni diqqat bilan eshiting.</span></div>
+<div class="tip"><b>2. Takrorlang</b><span>Jumlani shoshilmasdan, ovoz chiqarib ayting.</span></div>
+<div class="tip"><b>3. Solishtiring</b><span>Tanilgan matnni asl jumla bilan taqqoslang.</span></div>
+</section>
+<footer>Pronunciation Lab · Bepul brauzer prototipi · Mikrofon uchun ruxsat talab qilinadi</footer>
+</main>
+<script>
+const phrase=document.getElementById('phrase'), listen=document.getElementById('listen'), record=document.getElementById('record'), stop=document.getElementById('stop'), statusEl=document.getElementById('status'), resultTitle=document.getElementById('resultTitle'), resultText=document.getElementById('resultText');
+let recognition=null;
+function setStatus(t){statusEl.textContent='Holat: '+t}
+listen.addEventListener('click',()=>{
+ const text=phrase.value.trim(); if(!text){setStatus('avval matn kiriting');return}
+ if(!('speechSynthesis' in window)){setStatus('bu brauzer ovoz chiqarishni qo‘llamaydi');return}
+ window.speechSynthesis.cancel(); const utterance=new SpeechSynthesisUtterance(text); utterance.lang='en-US'; utterance.rate=.88;
+ utterance.onstart=()=>setStatus('namunaviy talaffuz ijro etilmoqda'); utterance.onend=()=>setStatus('tayyor'); utterance.onerror=()=>setStatus('ovozni ijro etib bo‘lmadi'); window.speechSynthesis.speak(utterance);
+});
+function finish(){if(recognition){try{recognition.stop()}catch(e){}}record.disabled=false;stop.disabled=true}
+record.addEventListener('click',()=>{
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){setStatus('ovozni aniqlash bu brauzerda mavjud emas. Chrome orqali ochib ko‘ring.');return}
+ if(!phrase.value.trim()){setStatus('avval matn kiriting');return}
+ recognition=new SpeechRecognition(); recognition.lang='en-US'; recognition.interimResults=false; recognition.maxAlternatives=1;
+ recognition.onstart=()=>{record.disabled=true;stop.disabled=false;setStatus('tinglayapman — jumlani ayting')};
+ recognition.onresult=(event)=>{
+  const spoken=event.results[0][0].transcript; const expected=phrase.value.trim();
+  resultTitle.textContent='Siz aytgan jumla'; resultText.textContent=spoken;
+  const clean=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+  if(clean(spoken)===clean(expected)){resultTitle.textContent='Ajoyib! Jumla mos keldi 🎉';resultTitle.style.color='var(--good)'}
+  else{resultTitle.textContent='Yaxshi urinish! Yana bir marta mashq qiling';resultTitle.style.color='var(--bad)'}
+  setStatus('tekshiruv tugadi');finish();
+ };
+ recognition.onerror=(event)=>{setStatus('mikrofon xatosi: '+event.error);finish()};
+ recognition.onend=()=>{record.disabled=false;stop.disabled=true;if(statusEl.textContent.includes('tinglayapman'))setStatus('ovoz aniqlanmadi, qayta urinib ko‘ring')};
+ recognition.start();
+});
+stop.addEventListener('click',()=>{finish();setStatus('to‘xtatildi')});
+</script>
+</body>
+</html>
