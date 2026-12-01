@@ -2,81 +2,98 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>Pronunciation Lab — English talaffuz mashqi</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101124">
+<title>Talaffuz Lab — Inglizcha talaffuz mashqi</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#26364f;--muted:#9aabc3;--text:#f3f6fb;--accent:#7c9cff;--good:#42d6a4;--bad:#ff8e8e}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#1c2d50 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-.wrap{width:min(960px,calc(100% - 32px));margin:0 auto;padding:42px 0 60px}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:36px}.brand{font-weight:800;letter-spacing:.3px;font-size:20px}.tag{color:var(--muted);font-size:13px}
-.hero{margin-bottom:28px}.eyebrow{color:#a9bcff;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:700}.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:10px 0}.hero p{color:var(--muted);max-width:650px;margin:0}
-.card{background:linear-gradient(145deg,rgba(21,33,54,.98),rgba(15,25,42,.98));border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 18px 50px #0003}
-label{display:block;font-weight:650;margin-bottom:10px}.hint{font-size:13px;color:var(--muted);margin-top:7px}
-textarea{width:100%;min-height:120px;resize:vertical;background:#0b1424;border:1px solid #344762;border-radius:13px;padding:16px;color:var(--text);font:inherit;outline:none}textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #7c9cff22}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-button{border:0;border-radius:12px;padding:12px 17px;font:inherit;font-weight:700;cursor:pointer;background:var(--accent);color:#101827}
-button.secondary{background:#243650;color:var(--text);border:1px solid #3a4e6b}button.record{background:#9c6cff;color:white}button:disabled{opacity:.5;cursor:not-allowed}
-.result{margin-top:22px;padding:18px;border-radius:14px;background:#0b1424;border:1px solid var(--line);min-height:70px}
-.result strong{display:block;margin-bottom:5px}.muted{color:var(--muted)}.status{font-size:14px;color:var(--muted);margin-top:14px}
-.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.tip{border:1px solid var(--line);border-radius:14px;padding:15px;background:#111c2e}.tip b{display:block;margin-bottom:5px}.tip span{font-size:13px;color:var(--muted)}
-footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
-@media(max-width:650px){.wrap{padding-top:24px}.card{padding:17px}.tips{grid-template-columns:1fr}}
+:root{--bg:#101124;--panel:#191a32;--panel2:#222440;--text:#f6f5ff;--muted:#aaaac4;--purple:#9b7cff;--cyan:#63e6d4;--pink:#ff77ae;--line:#ffffff1c}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#38245e 0,transparent 34%),radial-gradient(ellipse at 95% 40%,#143e49 0,transparent 28%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0}.wrap{max-width:1120px;margin:auto;padding:24px 22px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}.brand{display:flex;gap:12px;align-items:center;font-weight:800;font-size:18px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--purple),var(--cyan));display:grid;place-items:center;color:#101124;font-size:21px}.tag{color:var(--muted);font-size:13px}.streak{padding:9px 13px;border:1px solid var(--line);background:#ffffff09;border-radius:14px;color:#ffd786}
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:center;margin:25px 0}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.04;letter-spacing:-.045em;margin:12px 0}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);max-width:590px;margin:0}.orb-wrap{height:190px;display:grid;place-items:center;position:relative}.orb{width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 36% 28%,#d9cbff,#9474ff 36%,#4a36a5 72%);box-shadow:0 0 55px #9b7cff77,inset -12px -15px 28px #1b1657;animation:float 4s ease-in-out infinite}.orb:before,.orb:after{content:"";position:absolute;border-radius:50%;inset:-18px;border:1px solid #b99fff44;animation:spin 12s linear infinite}.orb:after{inset:-32px;border-color:#63e6d433;animation-duration:18s;animation-direction:reverse}.orb.listening{animation:pulse .8s infinite alternate;box-shadow:0 0 80px #63e6d4aa}@keyframes float{50%{transform:translateY(-9px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{to{transform:scale(1.08)}}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,.75fr);gap:20px}.card{border:1px solid var(--line);background:linear-gradient(145deg,#ffffff0d,#ffffff05);backdrop-filter:blur(16px);border-radius:24px;padding:22px;box-shadow:0 18px 55px #0002}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.cardhead h2{font-size:17px;margin:0}.pill{font-size:12px;padding:6px 10px;border-radius:20px;background:#9b7cff22;color:#c8b9ff;white-space:nowrap}.sentence{font-size:clamp(25px,4vw,38px);font-weight:760;letter-spacing:-.03em;margin:18px 0 6px}.target{color:var(--cyan)}.translation{color:var(--muted);margin-bottom:18px}.controls{display:flex;flex-wrap:wrap;gap:10px}.btn{border-radius:13px;padding:11px 15px;background:var(--panel2);border:1px solid var(--line);transition:.2s}.btn:hover{transform:translateY(-2px);border-color:#ffffff55}.btn.primary{background:linear-gradient(110deg,#9b7cff,#6e5ce7);font-weight:750}.btn.record{background:linear-gradient(110deg,#ff77ae,#e55785);font-weight:750}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}.feedback{min-height:100px;margin-top:17px;padding:14px 16px;border-radius:16px;background:#101124aa;border:1px solid var(--line);color:var(--muted);overflow-wrap:anywhere}.feedback strong{color:var(--text)}.good{color:var(--cyan)!important}.bad{color:#ff9bbd!important}.progressline{height:8px;border-radius:10px;background:#ffffff12;overflow:hidden;margin-top:12px}.progressline i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:10px;transition:width .5s}.side{display:flex;flex-direction:column;gap:18px}.statrow{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.statrow:last-child{border:0}.statrow span{color:var(--muted)}.statrow b{font-size:18px}.days{display:flex;justify-content:space-between;margin-top:16px;gap:5px}.day{flex:1;height:31px;border-radius:10px;background:#ffffff0b;display:grid;place-items:center;color:var(--muted);font-size:11px}.day.done{background:#63e6d422;color:var(--cyan);box-shadow:inset 0 0 0 1px #63e6d444}.tip{color:var(--muted);font-size:13px}.tip b{color:#d4c8ff}.bottom{color:#777791;text-align:center;margin:25px 0 0;font-size:12px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#242540;border:1px solid var(--line);padding:12px 17px;border-radius:12px;transition:.25s;z-index:5;max-width:calc(100% - 30px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;margin-top:15px}.orb-wrap{height:130px;order:-1}.orb{width:95px;height:95px}.grid{grid-template-columns:1fr}.tag{display:none}.card{padding:18px}.wrap{padding:18px 15px 45px}}
 </style>
 </head>
 <body>
 <main class="wrap">
-<header><div class="brand">🎙️ Pronunciation Lab</div><div class="tag">English speaking practice</div></header>
-<section class="hero"><div class="eyebrow">Talaffuzni mashq qiling</div><h1>Inglizcha so‘zlarni<br>aniqroq ayting.</h1><p>Matnni kiriting, to‘g‘ri talaffuzni tinglang va mikrofon orqali o‘zingizni sinab ko‘ring. Mashq brauzeringizda ishlaydi.</p></section>
-<section class="card">
-<label for="phrase">Mashq qilmoqchi bo‘lgan inglizcha matn</label>
-<textarea id="phrase" placeholder="Masalan: Hello, how are you today?">Hello, how are you today?</textarea>
-<div class="hint">Maslahat: avval bitta qisqa jumla bilan mashq qiling.</div>
-<div class="actions">
-<button id="listen">🔊 To‘g‘ri talaffuzni eshitish</button>
-<button id="record" class="record">🎤 Talaffuzimni tekshirish</button>
-<button id="stop" class="secondary" disabled>To‘xtatish</button>
-</div>
-<div class="result" aria-live="polite"><strong id="resultTitle">Natija shu yerda chiqadi</strong><div id="resultText" class="muted">Mikrofon tugmasini bosing va jumlani inglizcha ayting.</div></div>
-<div class="status" id="status">Holat: tayyor</div>
-</section>
-<section class="tips">
-<div class="tip"><b>1. Tinglang</b><span>Avval namunaviy talaffuzni diqqat bilan eshiting.</span></div>
-<div class="tip"><b>2. Takrorlang</b><span>Jumlani shoshilmasdan, ovoz chiqarib ayting.</span></div>
-<div class="tip"><b>3. Solishtiring</b><span>Tanilgan matnni asl jumla bilan taqqoslang.</span></div>
-</section>
-<footer>Pronunciation Lab · Bepul brauzer prototipi · Mikrofon uchun ruxsat talab qilinadi</footer>
-</main>
+<header class="top"><div class="brand"><div class="logo">◉</div><div>Talaffuz Lab<div class="tag">Har kuni ozgina — aniqroq gapiring</div></div></div><div class="streak">🔥 <b id="streak">0</b> kunlik mashq</div></header>
+<section class="hero"><div><div class="eyebrow">3 daqiqalik kundalik mashq</div><h1>Inglizchani <span>dadilroq</span> ayting.</h1><p>Namunani tinglang, o‘zingiz ayting va brauzer nutqni aniqlashi orqali javobingizni solishtiring. Har bir urinish sizga keyingi qadamni ko‘rsatadi.</p></div><div class="orb-wrap"><div class="orb" id="orb"></div></div></section>
+<section class="grid">
+<article class="card"><div class="cardhead"><h2>Bugungi mashq</h2><span class="pill" id="level">1 / 5 · Boshlang‘ich</span></div><div class="sentence" id="sentence"></div><div class="translation" id="translation"></div>
+<div class="controls"><button class="btn" id="listen">🔊 Namunani tinglash</button><button class="btn primary" id="record">🎙️ Ovoz yozish</button><button class="btn" id="next">Keyingi →</button></div>
+<div class="feedback" id="feedback" aria-live="polite">Avval namunani tinglang, keyin <strong>“Ovoz yozish”</strong> tugmasini bosing. Mikrofon ruxsatini so‘rasa, ruxsat bering.</div><div class="progressline"><i id="bar"></i></div></article>
+<aside class="side">
+<section class="card"><div class="cardhead"><h2>Rivojlanish</h2><span class="pill">shu qurilmada</span></div><div class="statrow"><span>Mashq bajarildi</span><b id="count">0</b></div><div class="statrow"><span>Eng yaxshi moslik</span><b id="best">—</b></div><div class="statrow"><span>Bugungi holat</span><b id="today">Boshlash kerak</b></div><div class="days" id="days"></div></section>
+<section class="card"><div class="cardhead"><h2>💡 Kichik maslahat</h2></div><div class="tip" id="tip"></div></section>
+</aside></section>
+<p class="bottom">Ovoz tanish brauzer orqali ishlaydi. Natija eshitilgan matnning taxminiy mosligi, professional fonetik baho emas. Statistikalar shu qurilmada saqlanadi.</p>
+</main><div class="toast" id="toast" role="status"></div>
 <script>
-const phrase=document.getElementById('phrase'), listen=document.getElementById('listen'), record=document.getElementById('record'), stop=document.getElementById('stop'), statusEl=document.getElementById('status'), resultTitle=document.getElementById('resultTitle'), resultText=document.getElementById('resultText');
-let recognition=null;
-function setStatus(t){statusEl.textContent='Holat: '+t}
-listen.addEventListener('click',()=>{
- const text=phrase.value.trim(); if(!text){setStatus('avval matn kiriting');return}
- if(!('speechSynthesis' in window)){setStatus('bu brauzer ovoz chiqarishni qo‘llamaydi');return}
- window.speechSynthesis.cancel(); const utterance=new SpeechSynthesisUtterance(text); utterance.lang='en-US'; utterance.rate=.88;
- utterance.onstart=()=>setStatus('namunaviy talaffuz ijro etilmoqda'); utterance.onend=()=>setStatus('tayyor'); utterance.onerror=()=>setStatus('ovozni ijro etib bo‘lmadi'); window.speechSynthesis.speak(utterance);
-});
-function finish(){if(recognition){try{recognition.stop()}catch(e){}}record.disabled=false;stop.disabled=true}
-record.addEventListener('click',()=>{
- const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SpeechRecognition){setStatus('ovozni aniqlash bu brauzerda mavjud emas. Chrome orqali ochib ko‘ring.');return}
- if(!phrase.value.trim()){setStatus('avval matn kiriting');return}
- recognition=new SpeechRecognition(); recognition.lang='en-US'; recognition.interimResults=false; recognition.maxAlternatives=1;
- recognition.onstart=()=>{record.disabled=true;stop.disabled=false;setStatus('tinglayapman — jumlani ayting')};
- recognition.onresult=(event)=>{
-  const spoken=event.results[0][0].transcript; const expected=phrase.value.trim();
-  resultTitle.textContent='Siz aytgan jumla'; resultText.textContent=spoken;
-  const clean=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
-  if(clean(spoken)===clean(expected)){resultTitle.textContent='Ajoyib! Jumla mos keldi 🎉';resultTitle.style.color='var(--good)'}
-  else{resultTitle.textContent='Yaxshi urinish! Yana bir marta mashq qiling';resultTitle.style.color='var(--bad)'}
-  setStatus('tekshiruv tugadi');finish();
+'use strict';
+const lessons=[
+{text:'I think this is the right thing.',focus:'think',uz:'Menimcha, bu to‘g‘ri ish.',tip:'“Think” so‘zidagi th uchun til uchini tishlar orasiga yaqin qo‘ying; oddiy “t” demang.'},
+{text:'Would you like a glass of water?',focus:'water',uz:'Bir stakan suv xohlaysizmi?',tip:'“Would you” so‘zlarini tabiiy gapda biroz bog‘lab ayting; ortiqcha pauza qilmang.'},
+{text:'We really enjoyed the beautiful weather.',focus:'weather',uz:'Biz chiroyli ob-havodan juda zavq oldik.',tip:'“Weather” boshidagi th jarangli: ovoz paychalari titrasin, til tishlar orasida yengil tursin.'},
+{text:'Can you tell me where the station is?',focus:'station',uz:'Bekat qayerdaligini ayta olasizmi?',tip:'Savoldagi asosiy ma’noli so‘zlarga urg‘u bering; har bir so‘zni bir xil kuch bilan aytmang.'},
+{text:'I would like to practice every day.',focus:'practice',uz:'Men har kuni mashq qilmoqchiman.',tip:'“Practice” so‘zida birinchi bo‘g‘inga urg‘u bering: PRAC-tice.'}
+];
+const $=id=>document.getElementById(id),key='talaffuz-lab-v2';
+let idx=0,recognition=null,busy=false;
+let stats={count:0,best:0,days:[]};
+try{const saved=JSON.parse(localStorage.getItem(key)||'{}');stats={...stats,...saved};if(!Array.isArray(stats.days))stats.days=[]}catch(e){}
+function localDate(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function clean(s){return s.toLowerCase().replace(/[^a-z\s]/g,' ').replace(/\s+/g,' ').trim().split(' ').filter(Boolean)}
+function similarity(a,b){
+ const x=clean(a),y=clean(b);if(!x.length||!y.length)return 0;
+ const dp=Array.from({length:x.length+1},()=>Array(y.length+1).fill(0));
+ for(let i=1;i<=x.length;i++)for(let j=1;j<=y.length;j++)dp[i][j]=x[i-1]===y[j-1]?dp[i-1][j-1]+1:Math.max(dp[i-1][j],dp[i][j-1]);
+ return Math.round(200*dp[x.length][y.length]/(x.length+y.length));
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function save(){try{localStorage.setItem(key,JSON.stringify(stats))}catch(e){toast('Brauzer saqlash xotirasiga ruxsat bermadi.')}}
+function streak(){const set=new Set(stats.days);let d=new Date();if(!set.has(localDate(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(localDate(d))){n++;d.setDate(d.getDate()-1)}return n}
+function updateStats(){
+ $('count').textContent=stats.count;$('best').textContent=stats.best?stats.best+'%':'—';$('streak').textContent=streak();
+ $('today').textContent=stats.days.includes(localDate())?'Mashq qilindi':'Boshlash kerak';
+ const labels=['Du','Se','Ch','Pa','Ju','Sh','Ya'],now=new Date(),monday=new Date(now);monday.setDate(now.getDate()-((now.getDay()+6)%7));
+ $('days').innerHTML=labels.map((label,i)=>{const d=new Date(monday);d.setDate(monday.getDate()+i);return '<div class="day '+(stats.days.includes(localDate(d))?'done':'')+'">'+label+'</div>'}).join('');
+}
+function render(){
+ const l=lessons[idx];$('sentence').innerHTML=l.text.replace(new RegExp('('+l.focus+')','i'),'<span class="target">$1</span>');
+ $('translation').textContent=l.uz;$('level').textContent=(idx+1)+' / '+lessons.length+' · Boshlang‘ich';$('tip').textContent=l.tip;
+ $('feedback').innerHTML='Avval namunani tinglang, keyin <strong>“Ovoz yozish”</strong> tugmasini bosing.';
+ $('bar').style.width='0%';updateStats();
+}
+function toast(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.remove('show'),3000)}
+function speak(){
+ if(!('speechSynthesis'in window)){toast('Bu brauzer ovoz chiqarishni qo‘llamaydi.');return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lessons[idx].text);u.lang='en-US';u.rate=.84;
+ u.onerror=()=>toast('Namunaviy ovozni ijro etib bo‘lmadi.');speechSynthesis.speak(u);
+}
+function finish(){busy=false;$('record').textContent='🎙️ Ovoz yozish';$('orb').classList.remove('listening')}
+function start(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){toast('Ovoz tanish qo‘llab-quvvatlanmayapti. Google Chrome’da HTTPS orqali oching.');return}
+ if(busy)return;
+ recognition=new SR();recognition.lang='en-US';recognition.interimResults=false;recognition.maxAlternatives=1;recognition.continuous=false;
+ recognition.onstart=()=>{busy=true;$('record').textContent='⏹ Tinglayapman…';$('orb').classList.add('listening');$('feedback').textContent='Jumlani inglizcha ayting — tinglayapman…'};
+ recognition.onresult=e=>{
+  const said=e.results[0][0].transcript,score=similarity(lessons[idx].text,said);
+  stats.count++;stats.best=Math.max(stats.best,score);const today=localDate();if(!stats.days.includes(today))stats.days.push(today);save();updateStats();
+  $('feedback').innerHTML='<strong class="'+(score>=75?'good':'bad')+'">'+(score>=75?'Yaxshi urinish':'Yana bir bor mashq qiling')+' · '+score+'% matn mosligi</strong><br><span class="tip">Siz aytdingiz: “'+escapeHtml(said)+'”</span><br><span class="tip">'+(score>=75?'Ajoyib! Endi tabiiyroq tezlikda aytib ko‘ring.':'Namunani yana tinglang va gapni bo‘laklarga bo‘lib takrorlang.')+'</span>';
+  $('bar').style.width=score+'%';
  };
- recognition.onerror=(event)=>{setStatus('mikrofon xatosi: '+event.error);finish()};
- recognition.onend=()=>{record.disabled=false;stop.disabled=true;if(statusEl.textContent.includes('tinglayapman'))setStatus('ovoz aniqlanmadi, qayta urinib ko‘ring')};
- recognition.start();
-});
-stop.addEventListener('click',()=>{finish();setStatus('to‘xtatildi')});
+ recognition.onerror=e=>{
+  const messages={'not-allowed':'Mikrofon ruxsati berilmadi. Brauzer sozlamalaridan ruxsat bering.','service-not-allowed':'Brauzer nutq xizmatiga ruxsat bermadi.','no-speech':'Ovoz eshitilmadi — qayta urinib ko‘ring.','audio-capture':'Mikrofon topilmadi.','network':'Nutqni aniqlash xizmati uchun internet kerak bo‘lishi mumkin.'};
+  $('feedback').textContent=messages[e.error]||('Ovoz tanishda xatolik: '+e.error);
+ };
+ recognition.onend=finish;
+ try{recognition.start()}catch(e){finish();toast('Mikrofon band. Biroz kutib qayta urinib ko‘ring.')}
+}
+$('listen').addEventListener('click',speak);
+$('record').addEventListener('click',()=>{if(busy&&recognition){recognition.stop();return}start()});
+$('next').addEventListener('click',()=>{if(busy&&recognition)recognition.stop();idx=(idx+1)%lessons.length;render()});
+render();
 </script>
-</body>
-</html>
+</body></html>
