@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101124">
+<link rel="manifest" href="./manifest.json">
 <title>Talaffuz Lab — Inglizcha talaffuz mashqi</title>
 <style>
 :root{--bg:#101124;--panel:#191a32;--panel2:#222440;--text:#f6f5ff;--muted:#aaaac4;--purple:#9b7cff;--cyan:#63e6d4;--pink:#ff77ae;--line:#ffffff1c}
@@ -39,7 +40,7 @@ const lessons=[
 {text:'I would like to practice every day.',focus:'practice',uz:'Men har kuni mashq qilmoqchiman.',tip:'“Practice” so‘zida birinchi bo‘g‘inga urg‘u bering: PRAC-tice.'}
 ];
 const $=id=>document.getElementById(id),key='talaffuz-lab-v2';
-let idx=0,recognition=null,busy=false;
+let idx=0,recognition=null,busy=false,sessionId=0;
 let stats={count:0,best:0,days:[]};
 try{const saved=JSON.parse(localStorage.getItem(key)||'{}');stats={...stats,...saved};if(!Array.isArray(stats.days))stats.days=[]}catch(e){}
 function localDate(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
@@ -76,7 +77,7 @@ function start(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){toast('Ovoz tanish qo‘llab-quvvatlanmayapti. Google Chrome’da HTTPS orqali oching.');return}
  if(busy)return;
- recognition=new SR();recognition.lang='en-US';recognition.interimResults=false;recognition.maxAlternatives=1;recognition.continuous=false;
+ const thisSession=++sessionId;const targetLesson=lessons[idx];recognition=new SR();recognition.lang='en-US';recognition.interimResults=false;recognition.maxAlternatives=5;recognition.continuous=false;
  recognition.onstart=()=>{busy=true;$('record').textContent='⏹ Tinglayapman…';$('orb').classList.add('listening');$('feedback').textContent='Jumlani inglizcha ayting — tinglayapman…'};
  recognition.onresult=e=>{
   const said=e.results[0][0].transcript,score=similarity(lessons[idx].text,said);
