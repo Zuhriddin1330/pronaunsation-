@@ -22,8 +22,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}.wrap{max-width:1120px
 <section class="hero"><div><div class="eyebrow">3 daqiqalik kundalik mashq</div><h1>Inglizchani <span>dadilroq</span> ayting.</h1><p>Namunani tinglang, o‘zingiz ayting va brauzer nutqni aniqlashi orqali javobingizni solishtiring. Har bir urinish sizga keyingi qadamni ko‘rsatadi.</p></div><div class="orb-wrap"><div class="orb" id="orb"></div></div></section>
 <section class="grid">
 <article class="card"><div class="cardhead"><h2>Bugungi mashq</h2><span class="pill" id="level">1 / 5 · Boshlang‘ich</span></div><div class="sentence" id="sentence"></div><div class="translation" id="translation"></div>
-<div class="controls"><button class="btn" id="listen">🔊 Namunani tinglash</button><button class="btn primary" id="record">🎙️ Ovoz yozish</button><button class="btn" id="next">Keyingi →</button></div>
-<div class="feedback" id="feedback" aria-live="polite">Avval namunani tinglang, keyin <strong>“Ovoz yozish”</strong> tugmasini bosing. Mikrofon ruxsatini so‘rasa, ruxsat bering.</div><div class="progressline"><i id="bar"></i></div></article>
+<div class="controls"><button class="btn" id="listen">🔊 Namunani tinglash</button><button class="btn primary" id="record">🎙️ Ovoz yozish</button><button class="btn" id="next">Keyingi →</button><button class="btn" id="audioRecord" aria-pressed="false">⏺ Audio yozish</button></div>
+<audio id="playback" controls hidden style="width:100%;margin-top:12px"></audio><div class="feedback" id="feedback" aria-live="polite">Avval namunani tinglang, keyin <strong>“Ovoz yozish”</strong> tugmasini bosing. Mikrofon ruxsatini so‘rasa, ruxsat bering.</div><div class="progressline"><i id="bar"></i></div></article>
 <aside class="side">
 <section class="card"><div class="cardhead"><h2>Rivojlanish</h2><span class="pill">shu qurilmada</span></div><div class="statrow"><span>Mashq bajarildi</span><b id="count">0</b></div><div class="statrow"><span>Eng yaxshi moslik</span><b id="best">—</b></div><div class="statrow"><span>Bugungi holat</span><b id="today">Boshlash kerak</b></div><div class="days" id="days"></div></section>
 <section class="card"><div class="cardhead"><h2>💡 Kichik maslahat</h2></div><div class="tip" id="tip"></div></section>
@@ -40,7 +40,7 @@ const lessons=[
 {text:'I would like to practice every day.',focus:'practice',uz:'Men har kuni mashq qilmoqchiman.',tip:'“Practice” so‘zida birinchi bo‘g‘inga urg‘u bering: PRAC-tice.'}
 ];
 const $=id=>document.getElementById(id),key='talaffuz-lab-v2';
-let idx=0,recognition=null,busy=false,sessionId=0;
+let idx=0,recognition=null,busy=false,sessionId=0,mediaRecorder=null,audioStream=null,audioChunks=[];
 let stats={count:0,best:0,days:[]};
 try{const saved=JSON.parse(localStorage.getItem(key)||'{}');stats={...stats,...saved};if(!Array.isArray(stats.days))stats.days=[]}catch(e){}
 function localDate(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
@@ -71,6 +71,28 @@ function speak(){
  if(!('speechSynthesis'in window)){toast('Bu brauzer ovoz chiqarishni qo‘llamaydi.');return}
  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lessons[idx].text);u.lang='en-US';u.rate=.84;
  u.onerror=()=>toast('Namunaviy ovozni ijro etib bo‘lmadi.');speechSynthesis.speak(u);
+}
+async function toggleAudioRecording(){
+ const button=$('audioRecord');
+ if(mediaRecorder&&mediaRecorder.state==='recording'){mediaRecorder.stop();button.textContent='⏺ Audio yozish';button.setAttribute('aria-pressed','false');return}
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){toast('Bu brauzerda audio yozish qo‘llab-quvvatlanmaydi.');return}
+ try{
+  audioStream=await navigator.mediaDevices.getUserMedia({audio:true});audioChunks=[];
+  mediaRecorder=new MediaRecorder(audioStream);
+  mediaRecorder.ondataavailable=e=>{if(e.data.size)audioChunks.push(e.data)};
+  mediaRecorder.onstop=()=>{
+   const blob=new Blob(audioChunks,{type:mediaRecorder.mimeType||'audio/webm'}),url=URL.createObjectURL(blob),player=$('playback');
+   if(player.dataset.url)URL.revokeObjectURL(player.dataset.url);
+   player.src=url;player.dataset.url=url;player.hidden=false;
+   audioStream?.getTracks().forEach(t=>t.stop());audioStream=null;
+   toast('Audio yozuvi tayyor. Uni qayta tinglashingiz mumkin.');
+  };
+  mediaRecorder.onerror=()=>toast('Audio yozishda xatolik yuz berdi.');
+  mediaRecorder.start();button.textContent='■ To‘xtatish';button.setAttribute('aria-pressed','true');toast('Ovoz yozilmoqda. Tugmani bosib yakunlang.');
+ }catch(error){
+  const msg=error.name==='NotAllowedError'?'Mikrofon ruxsati berilmadi. Brauzer sozlamalaridan ruxsat bering.':error.name==='NotFoundError'?'Mikrofon topilmadi.':'Mikrofonni ishga tushirib bo‘lmadi.';
+  toast(msg);audioStream?.getTracks().forEach(t=>t.stop());audioStream=null;
+ }
 }
 function finish(){busy=false;$('record').textContent='🎙️ Ovoz yozish';$('orb').classList.remove('listening')}
 function start(){
