@@ -1,6 +1,6 @@
 'use strict';
 const D=window.SPEAKCLEAR_DATA;
-const $=id=>document.getElementById(id);
+const $=id=>id.startsWith('[')||id.startsWith('.')?document.querySelector(id):document.getElementById(id);
 const STORE='speakclear-state-v1';
 const I18N={
  uz:{learner:'Ingliz tili o‘rganuvchi',dailyPractice:'Har kungi mashg‘ulotingiz',learn:'O‘RGANISH',overview:'Umumiy ko‘rinish',sounds:'Tovushlar laboratoriyasi',pairs:'Minimal juftliklar',dictionary:'IPA lug‘at',stress:'So‘z urg‘usi',shadowing:'Shadowing',twisters:'Tez aytishlar',yourSpace:'SHAXSIY MAYDON',dailyPlan:'Kunlik reja',progress:'Mening natijalarim',settings:'Sozlamalar',littleEveryday:'Har kuni ozgina.',consistency:'Muntazamlik ishonchni oshiradi.',workspace:'Ish maydoni',privacyNote:'Mashq statistikasi shu qurilmada saqlanadi.'},
